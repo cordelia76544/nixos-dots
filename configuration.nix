@@ -229,6 +229,7 @@
     ssh-to-age
     sops
     age
+    xarchiver
   ];
 
   programs = {

@@ -23,6 +23,10 @@
       url = "github:cordelia76544/sfl-ref1nd-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    clash-rules = {
+      url = "github:Loyalsoldier/clash-rules/release";
+      flake = false;
+    };
   };
 
   outputs = {

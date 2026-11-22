@@ -1,10 +1,9 @@
 {...}: let
   browser = "brave-browser.desktop";
-
+  filemanager = "thunar.desktop";
   wpsWriter = "wps-office-wps.desktop";
   wpsSheet = "wps-office-et.desktop";
   wpsPresentation = "wps-office-wpp.desktop";
-
   imageViewer = "qimgv.desktop";
 in {
   xdg.mimeApps = {
@@ -53,7 +52,11 @@ in {
       "application/pdf" = ["org.pwmt.zathura.desktop"];
 
       # file
-      "inode/directory" = ["thunar.desktop"];
+      "inode/directory" = filemanager;
+      "application/zip" = ["xarchiver.desktop"];
+      "application/x-compressed-tar" = ["xarchiver.desktop"];
+      "application/gzip" = ["xarchiver.desktop"];
+      "application/x-7z-compressed" = ["xarchiver.desktop"];
 
       # 常见图片格式
       "image/jpeg" = imageViewer;
