@@ -7,6 +7,6 @@
     ./restic.nix
     ./honk.nix
     #./daed.nix
-    ./smartdns
+    #./smartdns
   ];
 }
