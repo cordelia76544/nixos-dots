@@ -17,6 +17,23 @@
         "type": "github"
       }
     },
+    "clash-rules": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795300499,
+        "narHash": "sha256-vroZhB/nAzYoA1FVo5z9IsYsvg0D0Jcn4hZTv1R79xk=",
+        "owner": "Loyalsoldier",
+        "repo": "clash-rules",
+        "rev": "9c0a986e7a8251788f6d8470111bec5559c4a39a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Loyalsoldier",
+        "ref": "release",
+        "repo": "clash-rules",
+        "type": "github"
+      }
+    },
     "determinate": {
       "inputs": {
         "determinate-nixd-aarch64-darwin": "determinate-nixd-aarch64-darwin",
@@ -470,6 +487,7 @@
     },
     "root": {
       "inputs": {
+        "clash-rules": "clash-rules",
         "determinate": "determinate",
         "home-manager": "home-manager",
         "impermanence": "impermanence",
