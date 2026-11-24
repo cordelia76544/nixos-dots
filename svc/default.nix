@@ -2,7 +2,7 @@
   imports = [
     ./general.nix
     ./dunst.nix
-    #./tailscale.nix
+    ./tailscale.nix
     #./dae
     ./restic.nix
     ./honk.nix
