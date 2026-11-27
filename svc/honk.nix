@@ -2,6 +2,7 @@
   services.honk-proxy = {
     enable = true;
     startAtBoot = false;
+    tray.enable = true;
   };
 
   environment.persistence."/persist".directories = [

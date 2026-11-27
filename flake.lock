@@ -506,11 +506,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795692869,
-        "narHash": "sha256-sCKHIGOlbiNhSfQuMcBMmTp4XzEsMHVgRBDHxgzQzvo=",
+        "lastModified": 1795766940,
+        "narHash": "sha256-8ejzKsmoFrUil/iuV+aRoSknqfDRY+hnmhFpSQmf0fM=",
         "owner": "cordelia76544",
         "repo": "sfl-ref1nd-flake",
-        "rev": "8fc6db9c1a2236bf4c4267732974f05afc606693",
+        "rev": "b55d170c01a5f365dc709ee790f2cbd6ec4e5903",
         "type": "github"
       },
       "original": {
