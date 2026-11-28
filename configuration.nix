@@ -260,6 +260,7 @@
   security.polkit.enable = true;
   security.pam.services = {
     slock = {};
+    polkit-1.u2f.control = "sufficient";
     sudo = {
       u2fAuth = true;
       rules.auth.u2f.control = lib.mkForce "sufficient";
