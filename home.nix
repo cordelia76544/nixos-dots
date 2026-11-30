@@ -162,7 +162,9 @@
     unrar
 
     # utils
-    qimgv
+    (qimgv.override {
+      mpv = pkgs.mpv.override {youtubeSupport = false;};
+    })
     ripgrep # recursively searches directories for a regex pattern
     jq # A lightweight and flexible command-line JSON processor
     yq-go # yaml processor https://github.com/mikefarah/yq

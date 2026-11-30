@@ -7,13 +7,12 @@
     system = pkgs.stdenv.hostPlatform.system;
     config = pkgs.config;
   };
-
-
 in {
   home.packages = [
-    (unstable.chatgpt.override {
-   #   tectonic-unwrapped = tectonic-fixed;
-      codex = null
-    })
+    unstable.chatgpt
+    #(unstable.chatgpt.override {
+    #  tectonic-unwrapped = tectonic-fixed;
+    #  codex = null;
+    #})
   ];
 }
