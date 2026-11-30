@@ -381,7 +381,9 @@ in {
           float = true;
         }
         {
-          match.class = "^(xdg-desktop-portal)";
+          name = "dialogs-on-current-workspace";
+          match.class = "^(xdg-desktop-portal-gtk|polkit-gnome-authentication-agent-1)$";
+          # workspace = "+0";
           float = true;
         }
         {
@@ -400,10 +402,6 @@ in {
           pin = true;
         }
         {
-          match.class = "^com.danklinux.dms$";
-          float = true;
-        }
-        {
           match = {
             class = "^brave-.*";
             initial_title = "^_crx_.*";
@@ -416,7 +414,7 @@ in {
           match.class = "^(wps)$";
           float = true;
           no_shadow = true;
-          rounding = 0; # 不是 no_rounding
+          rounding = 0;
           border_size = 0;
           no_anim = true;
         }
