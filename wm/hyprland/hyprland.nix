@@ -346,110 +346,118 @@ in {
       ###########################################################
       ## WINDOW / LAYER RULES
       ###########################################################
-      window_rule = [
-        {
-          name = "suppress-maximize-events";
-          match.class = ".*";
-          suppress_event = "maximize";
-        }
-        {
-          name = "fix-xwayland-drags";
-          match = {
-            class = "^$";
-            title = "^$";
-            xwayland = true;
+      window_rule =
+        [
+          {
+            name = "suppress-maximize-events";
+            match.class = ".*";
+            suppress_event = "maximize";
+          }
+          {
+            name = "fix-xwayland-drags";
+            match = {
+              class = "^$";
+              title = "^$";
+              xwayland = true;
+              float = true;
+              fullscreen = false;
+              pin = false;
+            };
+            no_focus = true;
+          }
+          {
+            match.class = "^(org\\.pulseaudio\\.)?pavucontrol$";
             float = true;
-            fullscreen = false;
-            pin = false;
-          };
-          no_focus = true;
-        }
-        {
-          match.class = "^(org\\.pulseaudio\\.)?pavucontrol$";
-          float = true;
-        }
-        {
-          match.class = "^(nm-connection-editor)$";
-          float = true;
-        }
-        {
-          match.class = "^(\\.blueman-manager-wrapped|blueman-manager)$";
-          float = true;
-        }
-        {
-          match.class = "^(org\\.gnome\\.Calculator)$";
-          float = true;
-        }
-        {
-          name = "dialogs-on-current-workspace";
-          match.class = "^(xdg-desktop-portal-gtk|polkit-gnome-authentication-agent-1)$";
-          # workspace = "+0";
-          float = true;
-        }
-        {
+          }
+          {
+            match.class = "^(nm-connection-editor)$";
+            float = true;
+          }
+          {
+            match.class = "^(\\.blueman-manager-wrapped|blueman-manager)$";
+            float = true;
+          }
+          {
+            match.class = "^(org\\.gnome\\.Calculator)$";
+            float = true;
+          }
+          {
+            name = "dialogs-on-current-workspace";
+            match.class = "^(xdg-desktop-portal-gtk|polkit-gnome-authentication-agent-1)$";
+            # workspace = "+0";
+            float = true;
+          }
+          {
+            match = {
+              class = "^(firefox)$";
+              title = "^(Picture-in-Picture)$";
+            };
+            float = true;
+          }
+          {
+            match = {
+              class = "^(steam)$";
+              title = "^(notificationtoasts)";
+            };
+            no_initial_focus = true;
+            pin = true;
+          }
+          {
+            match = {
+              class = "^brave-.*";
+              initial_title = "^_crx_.*";
+            };
+            float = true;
+            center = true;
+            size = "420 640";
+          }
+        ]
+        ++ (map (component: {
+          name = "wps-${component}-popup";
           match = {
-            class = "^(firefox)$";
-            title = "^(Picture-in-Picture)$";
+            initial_class = "^${component}$";
+            initial_title = "^${component}$";
+            xwayland = true;
           };
-          float = true;
-        }
-        {
-          match = {
-            class = "^(steam)$";
-            title = "^(notificationtoasts)";
-          };
-          no_initial_focus = true;
-          pin = true;
-        }
-        {
-          match = {
-            class = "^brave-.*";
-            initial_title = "^_crx_.*";
-          };
-          float = true;
-          center = true;
-          size = "420 640";
-        }
-        {
-          match.class = "^(wps)$";
           float = true;
           no_shadow = true;
           rounding = 0;
           border_size = 0;
           no_anim = true;
-        }
-        {
-          match = {
-            class = "^(wechat)$";
-            initial_title = "^(图片和视频|.*的聊天记录)$";
-          };
-          float = true;
-        }
-        {
-          match = {
-            class = "^(wechat)$";
-            initial_title = "^(朋友圈)$";
-          };
-          float = true;
-          size = "480 860";
-          center = true;
-        }
-        {
-          match.class = "^(brave-browser)$";
-          opacity = "1.0 override 1.0 override 1.0 override";
-          tag = "+hyprglass_disabled";
-        }
-        {
-          name = "zotero-opaque";
-          match.class = "^org[.]zotero[.]Zotero$";
-          opacity = "1.0 override 1.0 override 1.0 override";
-        }
-        {
-          name = "tsukimi-opaque";
-          match.class = "^moe[.]tsuna[.]tsukimi$";
-          opacity = "1.0 override 1.0 override 1.0 override";
-        }
-      ];
+        }) ["et" "wpp" "wps"])
+        ++ [
+          {
+            match = {
+              class = "^(wechat)$";
+              initial_title = "^(图片和视频|.*的聊天记录)$";
+            };
+            float = true;
+          }
+          {
+            match = {
+              class = "^(wechat)$";
+              initial_title = "^(朋友圈)$";
+            };
+            float = true;
+            size = "480 860";
+            center = true;
+          }
+          {
+            match.class = "^(brave-browser)$";
+            opacity = "1.0 override 1.0 override 1.0 override";
+            tag = "+hyprglass_disabled";
+          }
+          {
+            name = "zotero-opaque";
+            match.class = "^org[.]zotero[.]Zotero$";
+            opacity = "1.0 override 1.0 override 1.0 override";
+          }
+          {
+            name = "tsukimi-opaque";
+            match.class = "^moe[.]tsuna[.]tsukimi$";
+            opacity = "1.0 override 1.0 override 1.0 override";
+          }
+        ];
 
       layer_rule = [
         {
