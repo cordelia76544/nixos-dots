@@ -142,6 +142,7 @@
       ".cache/qtshadercache-x86_64-little_endian-lp64"
       ".config/incus"
       ".config/sing-box-reF1nd"
+      ".config/rog"
     ];
     files = [
       ".fehbg"

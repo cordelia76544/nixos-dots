@@ -111,15 +111,6 @@
     (final: prev: {
       hyprglass = final.callPackage ./wm/hyprland/pkgs/hyprglass.nix {};
     })
-    #(final: prev: {
-    #  vscode = prev.vscode.overrideAttrs (old: {
-    #    postPatch =
-    #      prev.lib.replaceStrings
-    #      ["resources/app/node_modules/@vscode/ripgrep/bin/rg"]
-    #      ["resources/app/node_modules/@vscode/ripgrep-universal/bin/linux-x64/rg"]
-    #      (old.postPatch or "");
-    #  });
-    #})
   ];
 
   time.timeZone = "Asia/Shanghai";
@@ -156,7 +147,7 @@
   users.users.davyjones = {
     isNormalUser = true;
     description = "Davy Jones";
-    extraGroups = ["networkmanager" "wheel" "libvirtd" "kvm" "gamemode" "audio" "asus-users" "incus-admi"];
+    extraGroups = ["networkmanager" "wheel" "libvirtd" "kvm" "gamemode" "audio" "asus-users" "incus-admin"];
     shell = pkgs.zsh;
     hashedPasswordFile = config.sops.secrets.davyjones-password.path;
     openssh.authorizedKeys.keys = [
@@ -176,7 +167,7 @@
       "/var/lib/ly"
       "/var/lib/AccountsService"
       "/var/lib/polkit-1"
-      "/var/lib/asusd"
+      "/etc/asusd"
       "/etc/dae/persist.d"
       "/etc/ssh"
       #"/var/lib/honk"
