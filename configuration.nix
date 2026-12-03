@@ -54,7 +54,6 @@
     '';
     zfs.forceImportRoot = false;
     initrd.systemd = {
-      enable = true;
       services.zfs-rollback = {
         description = "Rollback ZFS root to blank snapshot";
 
