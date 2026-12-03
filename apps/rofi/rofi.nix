@@ -1,13 +1,10 @@
-{ config, ... }:
-
-let
+{config, ...}: let
   inherit (config.lib.formats.rasi) mkLiteral;
-in
-{
+in {
   programs.rofi = {
     enable = true;
 
-    extraConfig.show-icons = true;
+    settings.show-icons = true;
 
     theme = {
       "*" = {
@@ -39,7 +36,7 @@ in
       mainbox = {
         background-color = mkLiteral "transparent";
         spacing = mkLiteral "12px";
-        children = map mkLiteral [ "inputbar" "listview" ];
+        children = map mkLiteral ["inputbar" "listview"];
       };
 
       inputbar = {
@@ -49,7 +46,7 @@ in
         border-radius = mkLiteral "8px";
         padding = mkLiteral "10px 14px";
         spacing = mkLiteral "10px";
-        children = map mkLiteral [ "prompt" "entry" ];
+        children = map mkLiteral ["prompt" "entry"];
       };
 
       prompt.text-color = mkLiteral "@fg-muted";

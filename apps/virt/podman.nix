@@ -4,7 +4,7 @@
 
     # 配置底层容器存储后端 (storage.conf)
     storage.settings = {
-      storage = {
+      storage.rootfull = {
         driver = "zfs";
         graphroot = "/var/lib/containers/storage";
         # 针对 zfs 驱动的专属配置
