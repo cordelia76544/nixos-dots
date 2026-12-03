@@ -7,13 +7,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "hyprglass";
-  version = "0.6.4";
+  version = "1.2.0";
 
   src = fetchFromGitHub {
     owner = "hyprnux";
     repo = "hyprglass";
-    rev = "v0.6.4";
-    hash = "sha256-coVoTJyRhn6eKZ8oJXus93p/G1gblgqcQNhNXBhx+G4=";
+    rev = "v1.2.0";
+    hash = "sha256-coVoTJyRhn6eKZ8oJXus93p/G1gblgqdQNhNXBhxdp4=";
   };
 
   nativeBuildInputs = [pkg-config];
