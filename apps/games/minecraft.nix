@@ -7,7 +7,7 @@
     pkgs.mangohud
     (pkgs.prismlauncher.override {
       jdks = [
-        pkgs.zulu8
+        #pkgs.zulu8
         pkgs.graalvmPackages.graalvm-oracle_17
         pkgs.corretto17
         pkgs.zulu21
