@@ -13,7 +13,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "hyprnux";
     repo = "hyprglass";
     rev = "v1.2.0";
-    hash = "sha256-coVoTJyRhn6eKZ8oJXus93p/G1gblgqdQNhNXBhxdp4=";
+    hash = "sha256-yWfeuLNVhoLYDmrFrZ8YDoHSFObwvKoplwHvTulPWTs=";
   };
 
   nativeBuildInputs = [pkg-config];

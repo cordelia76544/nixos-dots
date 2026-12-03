@@ -568,8 +568,8 @@ in {
           })
 
           hg.config({
-              default_theme  = "dark",
-              default_preset = "glass",
+              default_theme  = "light",
+              default_preset = "pomme",
               layers = { enabled = true },
           })
       end
