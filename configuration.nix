@@ -176,6 +176,7 @@
     files = [
       "/etc/machine-id"
       "/etc/ly/save.txt"
+      #"/etc/cardwire.toml"
     ];
   };
 
