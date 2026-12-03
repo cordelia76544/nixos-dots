@@ -4,6 +4,7 @@
   fetchFromGitHub,
   hyprland,
   pkg-config,
+  wayland-scanner,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "hyprglass";
@@ -16,7 +17,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-yWfeuLNVhoLYDmrFrZ8YDoHSFObwvKoplwHvTulPWTs=";
   };
 
-  nativeBuildInputs = [pkg-config];
+  nativeBuildInputs = [
+    pkg-config
+    wayland-scanner
+  ];
 
   buildInputs = [hyprland] ++ hyprland.buildInputs;
 
