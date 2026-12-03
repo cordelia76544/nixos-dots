@@ -1,14 +1,5 @@
-{
-  pkgs,
-  inputs,
-  ...
-}: let
-  unstable = import inputs.nixpkgs-unstable {
-    system = pkgs.stdenv.hostPlatform.system;
-    config = pkgs.config;
-  };
-in {
+{pkgs, ...}: {
   home.packages = [
-    unstable.obsidian
+    pkgs.obsidian
   ];
 }
