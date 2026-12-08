@@ -15,8 +15,8 @@
     shellAliases = {
       ll = "eza -alh --icons=always";
       ls = "eza --icons=always";
-      update = "sudo nixos-rebuild switch --flake ~/nixos#nixos";
-      upgrade = "sudo nixos-rebuild boot --flake ~/nixos#nixos";
+      update = "sudo nixos-rebuild switch --flake ~/nixos";
+      upgrade = "sudo nixos-rebuild boot --flake ~/nixos";
       web = "jwebserver -b 0.0.0.0 -p 18000 -d $HOME/Documents/share";
       sduo = "sudo";
     };

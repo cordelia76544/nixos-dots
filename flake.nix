@@ -27,6 +27,10 @@
       url = "github:Loyalsoldier/clash-rules/release";
       flake = false;
     };
+    nixos-wsl = {
+      url = "github:nix-community/NixOS-WSL/main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -49,7 +53,7 @@
         modules = [
           {nixpkgs.hostPlatform = "x86_64-linux";}
           determinate.nixosModules.default
-          ./configuration.nix
+          ./host/nixos/configuration.nix
           impermanence.nixosModules.impermanence
           #inputs.daeuniverse.nixosModules.dae
           #inputs.daeuniverse.nixosModules.daed
@@ -62,7 +66,32 @@
               useGlobalPkgs = true;
               useUserPackages = true;
               backupFileExtension = "backup";
-              users.davyjones = ./home.nix;
+              users.davyjones = ./host/nixos/home.nix;
+              extraSpecialArgs = {inherit inputs;};
+            };
+          }
+        ];
+      };
+      wsl = nixpkgs.lib.nixosSystem {
+        specialArgs = {
+          inherit inputs;
+        };
+
+        modules = [
+          {nixpkgs.hostPlatform = "x86_64-linux";}
+          determinate.nixosModules.default
+          ./host/wsl/configuration.nix
+          inputs.sfl-ref1nd.nixosModules.default
+          inputs.sfl-ref1nd.nixosModules.honk
+          sops-nix.nixosModules.sops
+          home-manager.nixosModules.home-manager
+          inputs.nixos-wsl.nixosModules.default
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              backupFileExtension = "backup";
+              users.davyjones = ./host/wsl/home.nix;
               extraSpecialArgs = {inherit inputs;};
             };
           }
