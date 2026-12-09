@@ -14,9 +14,6 @@
     nerdctl
     cni-plugins
     buildkit
-    nvidia-container-toolkit
-    libnvidia-container
-    iptables
   ];
 
   environment.sessionVariables = {

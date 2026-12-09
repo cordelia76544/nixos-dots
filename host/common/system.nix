@@ -19,13 +19,7 @@
   };
   nix.optimise.automatic = true;
 
-  networking = {
-    networkmanager = {
-      enable = true;
-      #dns = "systemd-resolved";
-    };
-    nftables.enable = true;
-  };
+  networking.nftables.enable = true;
 
   time.timeZone = "Asia/Shanghai";
 

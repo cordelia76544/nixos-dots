@@ -1,8 +1,9 @@
 {...}:{
   system.stateVersion = "26.11";
-  users.users.davyjones.extraGroups = ["networkmanager" "wheel" "kvm" "audio"];
+  users.users.davyjones.extraGroups = ["wheel" "kvm" "audio"];
   imports = [
     ../common/system.nix
+    ./kata.nix
     ../../svc/wsl.nix
   ];
   wsl.enable = true;

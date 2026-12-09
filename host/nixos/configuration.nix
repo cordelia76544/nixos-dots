@@ -86,6 +86,7 @@
   networking = {
     hostName = "nixos";
     hostId = "78f5e633";
+    networkmanager.enable = true;
   };
 
   nix.settings.substituters = [

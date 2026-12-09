@@ -22,7 +22,8 @@
     pcscd.enable = true;
     fstrim.enable = lib.mkDefault true;
     gnome.gnome-keyring.enable = true;
-    resolved.enable = true;
+    resolved.enable = false;
+    lvm.enable = true;
   };
   networking.firewall.trustedInterfaces = ["tailscale0"];
 }
