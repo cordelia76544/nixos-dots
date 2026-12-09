@@ -9,4 +9,5 @@
   wsl.enable = true;
   wsl.defaultUser = "davyjones";
   networking.hostName = "wsl";
+  networking.firewall.checkReversePath = false;
 }
