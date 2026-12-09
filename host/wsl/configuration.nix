@@ -1,4 +1,4 @@
-{...}:{
+{lib,...}:{
   system.stateVersion = "26.11";
   users.users.davyjones.extraGroups = ["wheel" "kvm" "audio"];
   imports = [
@@ -9,5 +9,5 @@
   wsl.enable = true;
   wsl.defaultUser = "davyjones";
   networking.hostName = "wsl";
-  networking.firewall.checkReversePath = false;
+  networking.firewall.checkReversePath = lib.mkForce false;
 }
