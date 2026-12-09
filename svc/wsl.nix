@@ -24,6 +24,7 @@
     gnome.gnome-keyring.enable = true;
     resolved.enable = false;
     lvm.enable = true;
+    vscode-server.enable = true;
   };
   networking.firewall.trustedInterfaces = ["tailscale0"];
 }
