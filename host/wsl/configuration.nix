@@ -3,7 +3,7 @@
   users.users.davyjones.extraGroups = ["wheel" "kvm" "audio"];
   imports = [
     ../common/system.nix
-    ./kata.nix
+    ../../apps/virt/wsl.nix
     ../../svc/wsl.nix
   ];
   wsl.enable = true;
