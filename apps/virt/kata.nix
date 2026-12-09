@@ -9,7 +9,7 @@ let
   kataStaticTarball = pkgs.fetchurl {
     url = "https://github.com/kata-containers/kata-containers/releases/download/${kataVersion}/kata-static-${kataVersion}-${kataArch}.tar.zst";
     # 首次构建时保留 fakeHash，nixos-rebuild 会报错并打印出真实的 sha256，替换回来即可
-    hash = lib.fakeHash;
+    hash = "sha256-GdAkFAW8K4/cdCQPOBqwIYgNHYx63x/XhZ+PY3DnNfM=";
   };
 
   # 2. 仅提取 Guest 内核与 Rootfs 镜像到 Nix Store
