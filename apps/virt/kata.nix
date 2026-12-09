@@ -24,6 +24,7 @@ let
   # 3. 包装 shim，指定 Firecracker 专用配置文件
   kataFcShim = pkgs.writeShellScriptBin "containerd-shim-kata-fc-v2" ''
     export KATA_CONF_FILE=/etc/kata-containers/configuration-fc.toml
+    export PATH="${lib.makeBinPath [ pkgs.iptables pkgs.iproute2 pkgs.kmod pkgs.util-linux ]}:/run/current-system/sw/bin:$PATH"
     exec ${pkgs.kata-runtime}/bin/containerd-shim-kata-v2 "$@"
   '';
 in
@@ -51,6 +52,8 @@ in
     cni-plugins
     lvm2
     thin-provisioning-tools
+    iptables
+    iproute2
   ];
 
   # 避免 sudo nerdctl 丢失 CNI_PATH
@@ -62,14 +65,21 @@ in
   environment.etc."kata-containers/configuration-fc.toml".text = ''
     [hypervisor.firecracker]
     path = "${pkgs.firecracker}/bin/firecracker"
-    jailer_path = "${pkgs.firecracker}/bin/jailer"
+    jailer_path = ""
     kernel = "${kataAssets}/vmlinux.container"
     image = "${kataAssets}/kata-containers.img"
+    block_device_driver = "virtio-mmio"
+    disable_block_device_use = false
     default_vcpus = 1
     default_memory = 2048
 
+    [agent.kata]
+    enable_debug = true
+
     [runtime]
+    enable_debug = true
     enable_cpu_memory_hotplug = false
+    create_container_timeout = 30
   '';
 
   virtualisation.containerd = {
@@ -87,7 +97,29 @@ in
           runtime_type = "${kataFcShim}/bin/containerd-shim-kata-fc-v2";
           snapshotter = "devmapper";
         };
+        "io.containerd.transfer.v1.local" = {
+          unpack_config = [
+            {
+              platform = "linux/amd64";
+              snapshotter = "overlayfs";
+            }
+            {
+              platform = "linux/amd64";
+              snapshotter = "devmapper";
+            }
+          ];
+        };
       };
     };
   };
+
+  systemd.services.containerd.path = with pkgs; [
+    lvm2                    # 提供 dmsetup
+    e2fsprogs               # 提供 mkfs.ext4（devmapper 初始化 base image 必需）
+    thin-provisioning-tools # 提供 thin_check 等工具
+    util-linux              # 提供 mount/umount 等基础挂载工具
+    kataFcShim              # 提供 containerd-shim-kata-fc-v2
+    iptables  # 提供 CNI firewall 插件所需的 iptables
+    iproute2
+  ];
 }
